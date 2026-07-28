@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catfecito</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="main-header">
+<div class="logo">☕ Catfecito</div>
+
+<nav class="main-nav">
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#menu">Menú</a></li>
+<li><a href="#reservaciones">Reservaciones</a></li>
+<li><a href="#resenas">Reseñas</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<div class="user-info">
+    <img class="perfil" src="assets/img/logo.jpeg" alt="Perfil">
+    <span>Hola, Usuario Demo</span>
+</div>
+
+<a href="#" onclick="alert('Versión demostrativa de Catfecito ☕'); return false;">
+    Modo Demo
+</a>
+</div>
+</header>
+
+<main class="main-content">
+
+<div class="ticket-popup" id="ticketPopup" style="display:none;">
+
+    <div class="ticket-header">
+        ☕ CATFECITO
+    </div>
+
+    <div class="ticket-title">
+        ✔ RESERVACIÓN CONFIRMADA
+    </div>
+
+    <div class="ticket-line"></div>
+
+    <p>
+    <strong>👤 Cliente:</strong><br>
+    <span id="ticketNombre">Usuario Demo</span>
+</p>
+
+<div class="ticket-line"></div>
+
+<p>
+    <strong>📅 Fecha:</strong><br>
+    <span id="ticketFecha">00/00/0000</span>
+</p>
+
+<p>
+    <strong>🕒 Hora:</strong><br>
+    <span id="ticketHora">00:00</span>
+</p>
+
+<p>
+    <strong>👥 Personas:</strong><br>
+    <span id="ticketPersonas">0</span>
+</p>
+
+<div class="ticket-line"></div>
+
+<p>
+    <strong>Comprobante:</strong><br>
+    #CAT-<span id="ticketID">000000</span>
+</p>
+
+<p>🤎 ¡Te esperamos muy pronto!</p>
+
+<a href="#reservaciones"
+   class="ticket-btn"
+   onclick="editarReserva()">
+✏️ Editar reservación
+</a>
+
+<a href="#reservaciones"
+   class="ticket-btn"
+   onclick="cerrarTicket()">
+    ☕ Reservar otra mesa
+</a>
+
+<a href="#" class="ticket-btn" 
+onclick="eliminarReserva()">
+🗑️ Cancelar reservación
+</a>
+
+<a href="#" class="ticket-btn" 
+onclick="descargarPDF()">
+    📄 Descargar comprobante PDF
+</a>
+
+</div>
+
+<section class="hero section" id="inicio">
+  <div class="hero-content">
+<h1>Tu rincón favorito para disfrutar café.</h1>
+<p>En Catfecito creemos que una buena taza de café siempre merece un buen momento. Reserva una mesa, disfruta nuestros postres artesanales y comparte con quienes más quieres.</p>
+<div class="buttons-row">
+<a href="#reservaciones" class="btn">Reservar ahora</a>
+<a href="#menu" class="btn-outline">Ver menú</a>
+</div>
+</section>
+
+<section class="quick-links">
+
+    <a href="#menu" class="quick-card">
+        <div class="icon">☕</div>
+        <h3>Menú</h3>
+        <p>Explora nuestras bebidas y postres.</p>
+    </a>
+
+    <a href="#reservaciones" class="quick-card">
+        <div class="icon">📅</div>
+        <h3>Reservaciones</h3>
+        <p>Reserva tu mesa favorita.</p>
+    </a>
+
+    <a href="#reseñas" class="quick-card">
+        <div class="icon">⭐</div>
+        <h3>Reseñas</h3>
+        <p>Conoce la opinión de nuestros clientes.</p>
+    </a>
+
+    <a href="#contacto" class="quick-card">
+        <div class="icon">📍</div>
+        <h3>Contacto</h3>
+        <p>Encuéntranos fácilmente.</p>
+    </a>
+
+</section>
+
+<section class="section" id="menu">
+<h2>Nuestro menú</h2>
+<div class="menu-grid">
+<div class="menu-item">
+  <img src="assets/images/menu/espresso.jpeg" alt="Espresso">
+  <h3>☕ Espresso</h3>
+  <p>Café intenso preparado al momento.</p>
+  <strong>$45</strong>
+</div>
+
+<div class="menu-item">
+  <img src="assets/images/menu/capuccino.jpeg" alt="Capuccino">
+  <h3>🤎 Capuccino</h3>
+  <p>Espuma cremosa y espresso artesanal.</p>
+  <strong>$65</strong>
+</div>
+
+<div class="menu-item">
+  <img src="assets/images/menu/latte.jpeg" alt="Latte">
+  <h3>🥛 Latte</h3>
+  <p>Leche vaporizada.</p>
+  <strong>$70</strong>
+</div>
+
+<div class="menu-item">
+  <img src="assets/images/menu/frappe.jpeg" alt="Frappe">
+  <h3>🧋 Frappé</h3>
+  <p>Bebida fría.</p>
+  <strong>$85</strong>
+</div>
+
+<div class="menu-item">
+  <img src="assets/images/menu/cheesecake.jpeg" alt="Cheesecake">
+  <h3>🍰 Cheesecake</h3>
+  <p>Hecho en casa.</p>
+  <strong>$90</strong>
+</div>
+
+<div class="menu-item">
+  <img src="assets/images/menu/croissant.jpeg" alt="Croissant">
+  <h3>🥐 Croissant</h3>
+  <p>Recién horneado.</p>
+  <strong>$55</strong>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="reservaciones">
+
+<h2>Reservaciones</h2>
+
+<p>Completa el formulario para reservar tu mesa.</p>
+
+<form id="formReserva" action="" method="POST" class="fan-form">
+
+<input id="correo" type="email" name="correo" placeholder="Correo electrónico" required>
+
+<label>Fecha</label>
+<input id="fecha" type="date" name="fecha" required>
+
+<label>Hora</label>
+<input id="hora" type="time" name="hora" required>
+
+<label>Número de personas</label>
+
+<select id="personas" name="personas" required>
+  <option value="">Selecciona...</option>
+    <option value="1">1 Persona</option>
+    <option value="2">2 Personas</option>
+    <option value="3">3 Personas</option>
+    <option value="4">4 Personas</option>
+    <option value="5">5 Personas</option>
+    <option value="6">6 Personas</option>
+</select>
+
+<button id="btnReserva" type="submit" class="btn">Reservar mesa</button>
+
+</form>
+
+</section>
+
+<section class="section" id="reseñas">
+<div class="reviews-container">
+
+    <div class="reviews-header">
+        <h2>⭐ Nuestras reseñas</h2>
+        <p>Comparte tu experiencia en Catfecito.</p>
+    </div>
+
+    <form action="" method="POST" class="fan-form">
+
+    <div class="rating">
+    <input type="radio" id="star5" name="estrellas" value="5" checked>
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="estrellas" value="4">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="estrellas" value="3">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="estrellas" value="2">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="estrellas" value="1">
+    <label for="star1">★</label>
+</div>
+
+        <textarea
+            name="comentario"
+            placeholder="¿Qué te pareció Catfecito? Cuéntanos tu experiencia"
+            rows="5"
+            required></textarea>
+
+        <button type="submit" class="btn">
+            Publicar reseña
+        </button>
+
+    </form>
+
+    <br>
+
+        <div class="review-card">
+
+            <img
+            src="<?php echo $fila['foto']; ?>"
+            class="review-photo">
+
+            <div>
+
+                <h3><?php echo htmlspecialchars($fila['nombre']); ?></h3>
+                <div class="review-stars">
+    <?php
+    for($i = 1; $i <= 5; $i++){
+        if($i <= $fila['estrellas']){
+            echo "⭐";
+        }else{
+            echo "☆";
+        }
+    }
+    ?>
+</div>
+
+                <p><?php echo htmlspecialchars($fila['comentario']); ?></p>
+
+                <small><?php echo $fila['fecha']; ?></small>
+
+            </div>
+
+        </div>
+
+        <br>
+
+</section>
+
+<section class="section contacto" id="contacto">
+
+    <h2>Contáctanos</h2>
+
+    <p class="contacto-texto">
+        ¿Tienes alguna duda o deseas visitarnos?
+        ¡Será un gusto recibirte en Catfecito!
+    </p>
+
+    <div class="contacto-cards">
+
+        <div class="contacto-card">
+            <div class="icono">📍</div>
+            <h3>Dirección</h3>
+            <p>
+                Baja California 266<br>
+                Col. Hipódromo Condesa<br>
+                Cuauhtémoc, 06100<br>
+                Ciudad de México, CDMX
+            </p>
+        </div>
+
+        <div class="contacto-card">
+            <div class="icono">📞</div>
+            <h3>Teléfono</h3>
+            <p>56 4000 1060</p>
+        </div>
+
+        <div class="contacto-card">
+            <div class="icono">✉️</div>
+            <h3>Correo</h3>
+            <p>contacto@catfecito.com</p>
+        </div>
+
+        <div class="contacto-card">
+            <div class="icono">🕒</div>
+            <h3>Horario</h3>
+            <p>
+                Martes - Domingo<br>
+                12:00 p.m. - 8:00 p.m.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mapa-contacto">
+
+        <iframe
+            src="https://maps.google.com/maps?q=Baja%20California%20266%20Hip%C3%B3dromo%20Condesa%20CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>☕ Catfecito</h2>
+            <p>
+                Un espacio donde el café, los gatos y los buenos momentos
+                se encuentran para crear experiencias inolvidables.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Navegación</h3>
+
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#reservaciones">Reservaciones</a>
+            <a href="#reseñas">Reseñas</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="footer-contacto">
+            <h3>Visítanos</h3>
+
+            <p>📍 Baja California 266</p>
+            <p>Hipódromo Condesa, CDMX</p>
+
+            <p>📞 56 4000 1060</p>
+
+            <p>🕒 Mar - Dom</p>
+            <p>12:00 p.m. - 8:00 p.m.</p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-copy">
+
+        <p>
+            © 2026 Catfecito. Todos los derechos reservados.
+        </p>
+
+    </div>
+
+</footer>
+<script src="assets/js/main.js"></script>
+
+<script>
+
+
+function editarReserva(){
+
+    cerrarTicket();
+
+    setTimeout(function(){
+
+        document.getElementById("reservaciones").scrollIntoView({
+            behavior:"smooth"
+        });
+
+        document.getElementById("fecha").value = "";
+
+document.getElementById("hora").value = "";
+
+document.getElementById("personas").value = "";
+
+    
+
+        document.getElementById("btnReserva").innerHTML =
+            "💾 Actualizar reservación";
+
+    },450);
+
+}
+
+</script>
+
+</body>
+</html>
